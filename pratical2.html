@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Practical 4 - JavaScript Calculator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      font-family: Arial, sans-serif;
+    }
+
+    h2 {
+      color: #e0e0e0;
+      margin-bottom: 18px;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .calc-wrapper {
+      background: #1e1e2e;
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      width: 320px;
+    }
+
+    /* Display */
+    .display {
+      background: #111827;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: right;
+      border: 1px solid #2e2e4e;
+    }
+    .display .expression {
+      font-size: 13px;
+      color: #6b7280;
+      min-height: 18px;
+      word-break: break-all;
+    }
+    .display .result {
+      font-size: 36px;
+      color: #f0f0f0;
+      font-weight: bold;
+      word-break: break-all;
+      min-height: 44px;
+    }
+
+    /* Button grid */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 18px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.08s, opacity 0.1s;
+    }
+    button:active { transform: scale(0.93); opacity: 0.85; }
+
+    /* Number buttons */
+    .btn-num {
+      background: #2d2d44;
+      color: #e0e0e0;
+    }
+    .btn-num:hover { background: #3a3a5c; }
+
+    /* Operator buttons */
+    .btn-op {
+      background: #e67e22;
+      color: #fff;
+    }
+    .btn-op:hover { background: #f39c12; }
+
+    /* Equals */
+    .btn-eq {
+      background: #27ae60;
+      color: #fff;
+      grid-column: span 2;
+    }
+    .btn-eq:hover { background: #2ecc71; }
+
+    /* Clear / special */
+    .btn-clr {
+      background: #c0392b;
+      color: #fff;
+    }
+    .btn-clr:hover { background: #e74c3c; }
+
+    .btn-special {
+      background: #2980b9;
+      color: #fff;
+    }
+    .btn-special:hover { background: #3498db; }
+
+    /* Zero spans 2 cols */
+    .btn-zero { grid-column: span 2; }
+
+    /* History box */
+    .history-box {
+      margin-top: 16px;
+      background: #111827;
+      border-radius: 10px;
+      padding: 10px 14px;
+      border: 1px solid #2e2e4e;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .history-box h4 {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .history-box ul {
+      list-style: none;
+      padding: 0;
+    }
+    .history-box ul li {
+      font-size: 13px;
+      color: #9ca3af;
+      padding: 2px 0;
+      border-bottom: 1px solid #1e2533;
+    }
+    .history-box ul li:last-child { border-bottom: none; color: #e0e0e0; }
+
+    /* Footer note */
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Practical No. 4 &mdash; JavaScript Calculator</h2>
+
+<div class="calc-wrapper">
+
+  <!-- Display -->
+  <div class="display">
+    <div class="expression" id="expression">&nbsp;</div>
+    <div class="result" id="result">0</div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn-grid">
+
+    <!-- Row 1 -->
+    <button class="btn-clr"     onclick="clearAll()">AC</button>
+    <button class="btn-special" onclick="deleteLast()">&#8592;</button>
+    <button class="btn-special" onclick="squareNum()">x&sup2;</button>
+    <button class="btn-op"      onclick="appendOp('/')">&#247;</button>
+
+    <!-- Row 2 -->
+    <button class="btn-num" onclick="appendNum('7')">7</button>
+    <button class="btn-num" onclick="appendNum('8')">8</button>
+    <button class="btn-num" onclick="appendNum('9')">9</button>
+    <button class="btn-op"  onclick="appendOp('*')">&#215;</button>
+
+    <!-- Row 3 -->
+    <button class="btn-num" onclick="appendNum('4')">4</button>
+    <button class="btn-num" onclick="appendNum('5')">5</button>
+    <button class="btn-num" onclick="appendNum('6')">6</button>
+    <button class="btn-op"  onclick="appendOp('-')">&#8722;</button>
+
+    <!-- Row 4 -->
+    <button class="btn-num" onclick="appendNum('1')">1</button>
+    <button class="btn-num" onclick="appendNum('2')">2</button>
+    <button class="btn-num" onclick="appendNum('3')">3</button>
+    <button class="btn-op"  onclick="appendOp('+')">+</button>
+
+    <!-- Row 5 -->
+    <button class="btn-num btn-zero" onclick="appendNum('0')">0</button>
+    <button class="btn-num"          onclick="appendDot()">.</button>
+    <button class="btn-eq"           onclick="calculate()">=</button>
+
+  </div>
+
+  <!-- Calculation History -->
+  <div class="history-box">
+    <h4>History</h4>
+    <ul id="historyList">
+      <li style="color:#4b5563;">No calculations yet</li>
+    </ul>
+  </div>
+
+</div>
+
+<p class="note">
+  Uses prompt() for custom input &nbsp;|&nbsp;
+  alert() for invalid input errors
+</p>
+
+<script>
+  /* ── State ───────────────────────────────────── */
+  var expression   = '';   // full expression string
+  var justEvaluated = false;
+
+  /* ── DOM refs ────────────────────────────────── */
+  var exprEl    = document.getElementById('expression');
+  var resultEl  = document.getElementById('result');
+  var histList  = document.getElementById('historyList');
+  var histItems = [];
+
+  /* ── Validation helpers ──────────────────────── */
+  function isValidExpression(expr) {
+    // Allow only digits, operators, dot, parentheses
+    var valid = /^[0-9+\-*/.() ]+$/;
+    return valid.test(expr);
+  }
+
+  function hasConsecutiveOperators(expr) {
+    return /[+\-*/]{2,}/.test(expr);
+  }
+
+  function startsWithOperator(expr) {
+    return /^[+*\/]/.test(expr.trim());
+  }
+
+  /* ── Display update ──────────────────────────── */
+  function updateDisplay(res) {
+    exprEl.textContent  = expression || '\u00a0';
+    resultEl.textContent = res !== undefined ? res : expression || '0';
+  }
+
+  /* ── Append number ───────────────────────────── */
+  function appendNum(n) {
+    if (justEvaluated) {
+      expression = '';
+      justEvaluated = false;
+    }
+    // Prevent more than 15 digits total
+    var digits = expression.replace(/[^0-9]/g, '');
+    if (digits.length >= 15) {
+      alert('Maximum digit limit (15) reached!');
+      return;
+    }
+    expression += n;
+    updateDisplay();
+  }
+
+  /* ── Append operator ─────────────────────────── */
+  function appendOp(op) {
+    if (justEvaluated) { justEvaluated = false; }
+
+    if (expression === '' && op !== '-') {
+      alert('Error: Cannot start an expression with "' + op + '".\nPlease enter a number first.');
+      return;
+    }
+    // Replace last operator if user pressed two operators in a row
+    if (/[+\-*/]$/.test(expression)) {
+      expression = expression.slice(0, -1);
+    }
+    expression += op;
+    updateDisplay();
+  }
+
+  /* ── Decimal point ───────────────────────────── */
+  function appendDot() {
+    if (justEvaluated) { expression = '0'; justEvaluated = false; }
+    if (expression === '') expression = '0';
+
+    // Find last number segment
+    var parts = expression.split(/[+\-*/]/);
+    var lastPart = parts[parts.length - 1];
+    if (lastPart.indexOf('.') !== -1) {
+      alert('Error: Number already contains a decimal point!');
+      return;
+    }
+    expression += '.';
+    updateDisplay();
+  }
+
+  /* ── Evaluate ────────────────────────────────── */
+  function calculate() {
+    if (expression === '') {
+      alert('Error: Nothing to calculate!\nPlease enter an expression.');
+      return;
+    }
+
+    // Validate: only allowed characters
+    if (!isValidExpression(expression)) {
+      alert('Invalid input detected!\nOnly numbers and operators ( + - * / ) are allowed.');
+      expression = '';
+      updateDisplay('0');
+      return;
+    }
+
+    // Validate: must not start with * or /
+    if (startsWithOperator(expression)) {
+      alert('Error: Expression cannot start with "' + expression[0] + '"!');
+      return;
+    }
+
+    // Validate: must not end with an operator
+    if (/[+\-*/.]$/.test(expression)) {
+      alert('Error: Expression cannot end with an operator!\nPlease complete the expression.');
+      return;
+    }
+
+    // Division by zero check
+    if (/\/\s*0($|[^.0-9])/.test(expression)) {
+      alert('Math Error: Division by Zero is not allowed!');
+      expression = '';
+      updateDisplay('Error');
+      return;
+    }
+
+    try {
+      var result = eval(expression);   // evaluate the expression
+
+      if (!isFinite(result)) {
+        alert('Math Error: Result is Infinity or undefined!');
+        expression = '';
+        updateDisplay('Error');
+        return;
+      }
+
+      // Round to 10 decimal places to avoid float issues
+      result = Math.round(result * 1e10) / 1e10;
+
+      // Add to history
+      addHistory(expression + ' = ' + result);
+
+      exprEl.textContent  = expression + ' =';
+      resultEl.textContent = result;
+      expression    = String(result);
+      justEvaluated = true;
+
+    } catch (e) {
+      alert('Invalid Expression!\nCannot evaluate: ' + expression);
+      expression = '';
+      updateDisplay('Error');
+    }
+  }
+
+  /* ── Square ──────────────────────────────────── */
+  function squareNum() {
+    if (expression === '') {
+      // Use prompt() to get a number from user
+      var input = prompt('Enter a number to square:');
+
+      if (input === null) return;   // user cancelled
+
+      // Validate prompt input
+      if (input.trim() === '') {
+        alert('Error: No input provided!\nPlease enter a valid number.');
+        return;
+      }
+      if (isNaN(input)) {
+        alert('Invalid Input: "' + input + '" is not a number!\nPlease enter numeric values only.');
+        return;
+      }
+
+      var num = parseFloat(input);
+      var sq  = Math.round(num * num * 1e10) / 1e10;
+
+      exprEl.textContent   = '(' + num + ')² =';
+      resultEl.textContent = sq;
+      addHistory('(' + num + ')² = ' + sq);
+      expression    = String(sq);
+      justEvaluated = true;
+
+    } else {
+      // Square the current expression result
+      if (/[+\-*/]$/.test(expression)) {
+        alert('Error: Cannot square an incomplete expression.\nComplete the number first.');
+        return;
+      }
+      try {
+        var cur = eval(expression);
+        var sq  = Math.round(cur * cur * 1e10) / 1e10;
+        exprEl.textContent   = '(' + expression + ')² =';
+        resultEl.textContent = sq;
+        addHistory('(' + expression + ')² = ' + sq);
+        expression    = String(sq);
+        justEvaluated = true;
+      } catch(e) {
+        alert('Cannot square this expression.');
+      }
+    }
+  }
+
+  /* ── Clear All ───────────────────────────────── */
+  function clearAll() {
+    expression    = '';
+    justEvaluated = false;
+    exprEl.textContent   = '\u00a0';
+    resultEl.textContent = '0';
+  }
+
+  /* ── Delete last ─────────────────────────────── */
+  function deleteLast() {
+    if (justEvaluated) {
+      clearAll();
+      return;
+    }
+    expression = expression.slice(0, -1);
+    updateDisplay(expression || '0');
+  }
+
+  /* ── History ─────────────────────────────────── */
+  function addHistory(entry) {
+    histItems.unshift(entry);
+    if (histItems.length > 8) histItems.pop();
+
+    histList.innerHTML = '';
+    histItems.forEach(function(item, i) {
+      var li = document.createElement('li');
+      li.textContent = item;
+      if (i === 0) li.style.color = '#e0e0e0';
+      histList.appendChild(li);
+    });
+  }
+
+  /* ── Keyboard support ────────────────────────── */
+  document.addEventListener('keydown', function(e) {
+    if (e.key >= '0' && e.key <= '9') appendNum(e.key);
+    else if (e.key === '+') appendOp('+');
+    else if (e.key === '-') appendOp('-');
+    else if (e.key === '*') appendOp('*');
+    else if (e.key === '/') { e.preventDefault(); appendOp('/'); }
+    else if (e.key === '.') appendDot();
+    else if (e.key === 'Enter' || e.key === '=') calculate();
+    else if (e.key === 'Backspace') deleteLast();
+    else if (e.key === 'Escape') clearAll();
+  });
+</script>
+
+</body>
+</html>
