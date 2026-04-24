@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link href="https://fonts.googleapis.com/css?family=Vollkorn:400,400i,600,700,900&display=swap" rel="stylesheet" />
+  <title>The Road-Website</title>
+  <style>
+    /* ===== RESET & COMMON ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: "Vollkorn", serif;
+      list-style-type: none;
+      text-decoration: none;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    :root {
+      --primary-color: #2b81e4;
+      --secondary-color: #eee;
+      --white-color: #fff;
+      --grey-color: #555;
+      --light-grey-color: #777;
+    }
+
+    html { font-size: 62.5%; }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background-color: var(--secondary-color);
+      box-shadow: 0 1rem 3rem var(--grey-color);
+      overflow: hidden;
+    }
+
+    /* ===== NAVBAR ICON ===== */
+    .navbar-icon {
+      width: 5.5rem;
+      height: 5.5rem;
+      background-color: var(--white-color);
+      border-radius: 50%;
+      cursor: pointer;
+      flex-direction: column;
+      box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .navbar-icon:hover { transform: scale(1.08); }
+
+    .navbar-icon .line {
+      height: 0.2rem;
+      width: 3.5rem;
+      background-color: var(--light-grey-color);
+    }
+
+    .open-navbar-icon {
+      position: fixed;
+      top: 6.5rem;
+      left: 6.5rem;
+      z-index: 200;
+    }
+
+    .open-navbar-icon .line { margin: 0.3rem 0; }
+
+    /* ===== NAVBAR WRAPPER ===== */
+    .navbar-wrapper {
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(255,255,255,0.08);
+      position: fixed;
+      left: 0;
+      bottom: -100%;
+      opacity: 0;
+      z-index: 300;
+      padding: 3.5rem 5.5rem 3.5rem 3.5rem;
+      transition: bottom 0.5s, opacity 0.2s;
+    }
+
+    .change .navbar-wrapper {
+      bottom: 0;
+      opacity: 1;
+      transition: bottom 0.5s, opacity 0.2s 0.25s;
+    }
+
+    .navbar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.35)),
+        /* fallback gradient instead of image */
+        linear-gradient(135deg, #1a3a5c 0%, #2b81e4 50%, #0d2137 100%);
+      background-size: cover;
+      position: relative;
+      overflow-y: hidden;
+    }
+
+    /* If images/navbar-bg.jpg exists, it will override */
+    .navbar {
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.35)),
+        url('images/navbar-bg.jpg') center no-repeat;
+      background-size: cover;
+    }
+
+    .close-navbar-icon {
+      position: absolute;
+      top: 2.5rem;
+      right: 3rem;
+      z-index: 300;
+    }
+
+    .close-navbar-icon .line { position: absolute; }
+    .line-1 { transform: rotate(40deg); }
+    .line-2 { transform: rotate(-40deg); }
+
+    .nav-list {
+      height: 100%;
+      display: flex;
+    }
+
+    .nav-link {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--white-color);
+      text-transform: uppercase;
+      width: 100%;
+      opacity: 0.8;
+      position: relative;
+      top: -100%;
+      transition: all 0.3s;
+      letter-spacing: 0.1rem;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      color: var(--primary-color);
+    }
+
+    .change .nav-link { top: 0; }
+
+    .change .nav-link:nth-child(1) { transition: top 1s 0.4s, opacity 0.3s, color 0.3s; }
+    .change .nav-link:nth-child(2) { transition: top 1s 0.6s, opacity 0.3s, color 0.3s; }
+    .change .nav-link:nth-child(3) { transition: top 1s 0.8s, opacity 0.3s, color 0.3s; }
+    .change .nav-link:nth-child(4) { transition: top 1s 1s, opacity 0.3s, color 0.3s; }
+    .change .nav-link:nth-child(5) { transition: top 1s 1.2s, opacity 0.3s, color 0.3s; }
+
+    /* ===== HEADER ===== */
+  .header {
+  height: 95vh;
+  background: 
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)),
+    url('images/travelimg.jpg') center/cover no-repeat;
+  position: relative;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+    /* Sky/balloon-like fallback background */
+ 
+
+    .header-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .heading {
+      font-size: 8rem;
+      font-weight: 900;
+      color: var(--white-color);
+      text-transform: uppercase;
+      letter-spacing: 0.3rem;
+      text-shadow: 0 0.4rem 1.5rem rgba(0,0,0,0.5);
+      line-height: 1.1;
+    }
+
+    .header-paragraph {
+      font-size: 1.8rem;
+      color: var(--white-color);
+      font-style: italic;
+      margin-top: 1.5rem;
+      text-shadow: 0 0.2rem 0.8rem rgba(0,0,0,0.5);
+      letter-spacing: 0.05rem;
+    }
+
+    .header-image {
+      width: 22rem;
+      position: absolute;
+      right: 12%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      filter: drop-shadow(0 1rem 2rem rgba(0,0,0,0.3));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-55%) translateX(0.5rem); }
+    }
+
+
+    @keyframes float2 {
+      0%, 100% { transform: translateY(-55%); }
+      50% { transform: translateY(-60%); }
+    }
+
+    .logo {
+      position: absolute;
+      top: 3rem;
+      right: 4rem;
+      z-index: 2;
+    }
+
+    .logo h1 {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .logo h1 span {
+      width: 3.8rem;
+      height: 3.8rem;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.6);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white-color);
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+      transition: background 0.3s;
+    }
+
+    .logo h1 span:hover {
+      background-color: var(--primary-color);
+    }
+
+    /* ===== POPULAR TOURS ===== */
+    .popular-tours {
+      padding: 7rem 5rem;
+      background-color: var(--secondary-color);
+    }
+
+    .popular-tours-heading {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 5rem;
+      letter-spacing: 0.1rem;
+    }
+
+    .cards-wrapper {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Flip Card */
+    .card {
+      width: 30rem;
+      height: 52rem;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .front-side, .back-side {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      backface-visibility: hidden;
+      transition: transform 0.7s ease;
+      border-radius: 0.8rem;
+      overflow: hidden;
+      box-shadow: 0 0.8rem 2rem rgba(0,0,0,0.15);
+    }
+
+    .front-side {
+      background-color: var(--white-color);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back-side {
+      background: linear-gradient(135deg, var(--primary-color), #1a5cbf);
+      transform: rotateY(180deg);
+      flex-direction: column;
+      gap: 2rem;
+      border-radius: 0.8rem;
+    }
+
+    .card.change .front-side { transform: rotateY(-180deg); }
+    .card.change .back-side { transform: rotateY(0); }
+
+    .card-image {
+      width: 100%;
+      height: 22rem;
+      object-fit: cover;
+    }
+
+    /* Image placeholders */
+    .card-image-placeholder {
+      width: 100%;
+      height: 22rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .forest-bg { background: linear-gradient(135deg, #e05d00 0%, #8B4513 40%, #2d5a27 100%); }
+    .river-bg  { background: linear-gradient(135deg, #2980b9 0%, #27ae60 50%, #1a5276 100%); }
+    .sea-bg    { background: linear-gradient(135deg, #00b4d8 0%, #48cae4 40%, #ade8f4 100%); }
+
+    .tour-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--grey-color);
+      text-align: center;
+      padding: 1.5rem 1rem 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08rem;
+    }
+
+    .card-list {
+      padding: 1rem 2.5rem;
+      flex: 1;
+    }
+
+    .card-list-item {
+      font-size: 1.4rem;
+      color: var(--light-grey-color);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-list-item::before {
+      content: '✦';
+      color: var(--primary-color);
+      font-size: 0.9rem;
+    }
+
+    .navigation-button {
+      background: none;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 0.7rem 1.5rem;
+      cursor: pointer;
+      letter-spacing: 0.1rem;
+      margin: 1rem auto;
+      display: block;
+      transition: all 0.3s;
+      font-family: "Vollkorn", serif;
+      text-transform: uppercase;
+    }
+
+    .navigation-button:hover {
+      background: var(--primary-color);
+      color: var(--white-color);
+    }
+
+    .back-side .navigation-button {
+      border-color: var(--white-color);
+      color: var(--white-color);
+    }
+
+    .back-side .navigation-button:hover {
+      background: var(--white-color);
+      color: var(--primary-color);
+    }
+
+    .tour-price {
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--white-color);
+      text-shadow: 0 0.3rem 1rem rgba(0,0,0,0.2);
+    }
+
+    .card-button {
+      background-color: var(--white-color);
+      color: var(--primary-color);
+      border: none;
+      font-size: 1.6rem;
+      font-weight: 700;
+      padding: 1.2rem 3.5rem;
+      cursor: pointer;
+      letter-spacing: 0.15rem;
+      text-transform: uppercase;
+      font-family: "Vollkorn", serif;
+      transition: all 0.3s;
+      border-radius: 0.3rem;
+    }
+
+    .card-button:hover {
+      background-color: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    /* ===== STORIES ===== */
+    .stories {
+      position: relative;
+      padding: 8rem 5rem;
+      overflow: hidden;
+    }
+
+    .video-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Fallback background if video fails */
+    .video-container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 50%, #0a1f33 100%);
+      z-index: -1;
+    }
+
+    .stories-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1;
+    }
+
+    .stories-wrapper {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    .story-bg {
+      background-color: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .story {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      padding: 2.5rem;
+    }
+
+    .story-image {
+      width: 15rem;
+      height: 15rem;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+
+    /* Placeholder for story images */
+    .story-image-placeholder {
+      width: 15rem;
+      height: 15rem;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.5);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #2b81e4, #1a5cbf);
+    }
+
+    .story-text { flex: 1; }
+
+    .story-heading {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--white-color);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .story-paragraph {
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      padding: 7rem 5rem;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('images/contact-bg.jpg') center / cover no-repeat;
+      background-color: #1a3055;
+      position: relative;
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 50%, #0d1b2a 100%);
+      z-index: 0;
+    }
+
+    .contact > * { position: relative; z-index: 1; }
+
+    .contact-heading {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--white-color);
+      text-align: center;
+      margin-bottom: 4rem;
+      letter-spacing: 0.1rem;
+    }
+
+    .contact-form {
+      max-width: 70rem;
+      margin: 0 auto;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      width: 100%;
+    }
+
+    .input-groups {
+      display: flex;
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .input-groups .input-group { flex: 1; }
+
+    label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+    }
+
+    .contact-input,
+    .form-textarea {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 0.4rem;
+      font-size: 1.5rem;
+      color: var(--white-color);
+      font-family: "Vollkorn", serif;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .contact-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    .contact-input:focus,
+    .form-textarea:focus {
+      border-color: var(--primary-color);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .form-textarea {
+      height: 12rem;
+      resize: vertical;
+    }
+
+    .form-btn {
+      background: var(--primary-color);
+      color: var(--white-color);
+      border: none;
+      font-size: 1.8rem;
+      font-weight: 700;
+      padding: 1.4rem;
+      width: 100%;
+      cursor: pointer;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      font-family: "Vollkorn", serif;
+      border-radius: 0.4rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .form-btn:hover {
+      background: #1a5cbf;
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background-color: #1a1a2e;
+      padding: 3rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-list {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-link {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+      transition: color 0.3s;
+    }
+
+    .footer-link:hover { color: var(--primary-color); }
+
+    .footer-paragraph {
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      html { font-size: 55%; }
+      .container { margin: 1.5rem; }
+      .heading { font-size: 5rem; }
+      .cards-wrapper { flex-direction: column; align-items: center; }
+      .story { flex-direction: column; text-align: center; }
+      .input-groups { flex-direction: column; }
+      .open-navbar-icon { top: 4rem; left: 4rem; }
+    }
+
+    @media (max-width: 500px) {
+      html { font-size: 45%; }
+      .contact-form { padding: 2rem; }
+    }
+    /* ===== ABOUT SECTION ===== */
+.about-hero {
+  height: 60vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.2)),
+              url() center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 8%;
+  color: white;
+}
+
+.about-hero h1 {
+  font-size: 5rem;
+  font-weight: 900;
+}
+
+.about-hero p {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 3rem;
+  padding: 6rem;
+}
+
+.about-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+/* ===== OFFERS SECTION ===== */
+.offers {
+  padding: 6rem;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+.offers-title {
+  text-align: center;
+  font-size: 4rem;
+  margin-bottom: 4rem;
+}
+
+.offers-grid {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.offer-card {
+  width: 280px;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  position: relative;
+  transition: 0.3s;
+}
+
+.offer-card:hover {
+  transform: translateY(-12px) scale(1.05);
+}
+
+.offer-card .price {
+  font-size: 3rem;
+  margin: 1rem 0;
+}
+
+.offer-card button {
+  background: #2b81e4;
+  border: none;
+  padding: 1rem 2rem;
+  color: white;
+  cursor: pointer;
+}
+
+.premium {
+  border: 2px solid gold;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: red;
+  padding: 0.3rem 0.8rem;
+  font-size: 1rem;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-card,
+.offer-card {
+  animation: fadeUp 0.8s ease forwards;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Hamburger Icon -->
+    <div class="open-navbar-icon navbar-icon center">
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+
+    <!-- Navbar Overlay -->
+    <div class="navbar-wrapper">
+      <nav class="navbar">
+        <div class="close-navbar-icon navbar-icon center">
+          <div class="line line-1"></div>
+          <div class="line line-2"></div>
+        </div>
+        <div class="nav-list">
+          <a href="#" class="nav-link center">Home</a>
+          <a href="#tours" class="nav-link center">Tours</a>
+          <a href="#about" class="nav-link center">About Us</a>
+          <a href="#offers" class="nav-link center">Offers</a>
+          <a href="#contact" class="nav-link center">Contact</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Header / Hero -->
+    <header class="header center">
+       
+      <div class="header-text">
+        <h1 class="heading">Around the world</h1>
+        <p class="header-paragraph">
+          "Traveling - it leaves you speechless, then turns you into a storyteller"
+        </p>
+      </div>
+
+      <!-- Use real image if available, otherwise show SVG balloon -->
+
+      <!-- SVG Balloon Fallback -->
+    
+
+      <!-- Logo -->
+      <div class="logo">
+        <h1>
+          <span class="center">t</span>
+          <span class="center">h</span>
+          <span class="center">e</span>
+          <span class="center">r</span>
+          <span class="center">o</span>
+          <span class="center">a</span>
+          <span class="center">d</span>
+        </h1>
+      </div>
+    </header>
+    <section class="about" id="about">
+  <div class="about-hero">
+    <h1>We Create Experiences</h1>
+    <p>Not Just Trips</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h2>🌍 Vision</h2>
+      <p>We craft immersive journeys across the world.</p>
+    </div>
+
+    <div class="about-card">
+      <h2>🔥 Unique Tours</h2>
+      <p>Curated adventures, not generic packages.</p>
+    </div>
+
+    <div class="about-card">
+      <h2>💼 Trusted</h2>
+      <p>Thousands of happy travelers globally.</p>
+    </div>
+  </div>
+</section>
+
+    <!-- Popular Tours -->
+    <section class="popular-tours" id="tours">
+      <h1 class="popular-tours-heading">The Most Popular Tours</h1>
+      <div class="cards-wrapper">
+
+        <!-- Card 1: Forest -->
+        <div class="card">
+          <div class="front-side">
+            <img src="images/forest.jpg" alt="Forest"
+              class="card-image"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="card-image-placeholder forest-bg" style="display:none;">🌲</div>
+            <h1 class="tour-name">The wild forest</h1>
+            <ul class="card-list">
+              <li class="card-list-item">7 days tour</li>
+              <li class="card-list-item">Up to 20 people</li>
+              <li class="card-list-item">4 tour guides</li>
+              <li class="card-list-item">Sleep in private tents</li>
+              <li class="card-list-item">Difficulty: medium</li>
+            </ul>
+            <button class="navigation-button">price &gt;&gt;</button>
+          </div>
+          <div class="back-side center">
+            <button class="navigation-button">&lt;&lt; back</button>
+            <h3 class="tour-price">₹1399</h3>
+<button class="card-button" onclick="goToContact()">Booking</button>          </div>
+        </div>
+
+        <!-- Card 2: River -->
+        <div class="card">
+          <div class="front-side">
+            <img src="images/river.jpg" alt="River"
+              class="card-image"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="card-image-placeholder river-bg" style="display:none;">🏞️</div>
+            <h1 class="tour-name">Along the river</h1>
+            <ul class="card-list">
+              <li class="card-list-item">9 days tour</li>
+              <li class="card-list-item">Up to 30 people</li>
+              <li class="card-list-item">7 tour guides</li>
+              <li class="card-list-item">Sleep in private tents</li>
+              <li class="card-list-item">Difficulty: hard</li>
+            </ul>
+            <button class="navigation-button">price &gt;&gt;</button>
+          </div>
+          <div class="back-side center">
+            <button class="navigation-button">&lt;&lt; back</button>
+            <h3 class="tour-price">₹1499</h3>
+<button class="card-button" onclick="goToContact()">Booking</button>          </div>
+        </div>
+
+        <!-- Card 3: Beach -->
+        <div class="card">
+          <div class="front-side">
+            <img src="images/beach.jpg" alt="Sea"
+              class="card-image"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="card-image-placeholder sea-bg" style="display:none;">🏖️</div>
+            <h1 class="tour-name">The island beach</h1>
+            <ul class="card-list">
+              <li class="card-list-item">5 days tour</li>
+              <li class="card-list-item">Up to 40 people</li>
+              <li class="card-list-item">8 tour guides</li>
+              <li class="card-list-item">Sleep in hotel</li>
+              <li class="card-list-item">Difficulty: easy</li>
+            </ul>
+            <button class="navigation-button">price &gt;&gt;</button>
+          </div>
+          <div class="back-side center">
+            <button class="navigation-button">&lt;&lt; back</button>
+            <h3 class="tour-price">₹1599</h3>
+            <button class="card-button" onclick="goToContact()">Booking</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section class="stories">
+      <div class="video-container">
+        <video class="bg-video" autoplay muted loop playsinline>
+          <source src="https://i.imgur.com/eFQiGDl.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="stories-overlay"></div>
+      <div class="stories-wrapper">
+
+        <div class="story-bg">
+          <div class="story">
+            <img src="images/story-img-1.jpg" alt="Customer"
+              class="story-image"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="story-image-placeholder" style="display:none;">👩</div>
+            <div class="story-text">
+              <h1 class="story-heading">These were the best days of this year</h1>
+              <p class="story-paragraph">
+                The journey through the wild forest was unlike anything I've ever experienced. Waking up to birdsong, hiking through untouched trails, and sharing stories around the campfire — every moment felt alive. I came back refreshed, inspired, and already planning my next adventure with The Road.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-bg">
+          <div class="story">
+            <img src="images/story-img-2.jpg" alt="Customer"
+              class="story-image"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="story-image-placeholder" style="display:none;">👨</div>
+            <div class="story-text">
+              <h1 class="story-heading">I enjoyed this great tour</h1>
+              <p class="story-paragraph">
+                The island beach tour was pure paradise. Crystal-clear waters, white sand, and the most knowledgeable guides I've ever had. The itinerary was perfectly balanced — relaxation and exploration in equal measure. I returned home with a thousand photos and memories that will last forever.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+<section class="offers" id="offers">
+  <h1 class="offers-title">🔥 Limited Offers</h1>
+
+  <div class="offers-grid">
+
+    <div class="offer-card premium">
+      <span class="badge">HOT</span>
+      <h2>Maldives Escape</h2>
+      <p>5 Days Luxury</p>
+      <div class="price">$299</div>
+     <button onclick="bookNow('Maldives Escape', '$299')">Book Now</button>
+
+    </div>
+
+    <div class="offer-card">
+      <h2>Forest Adventure</h2>
+      <p>7 Days Tour</p>
+      <div class="price">$349</div>
+<button onclick="bookNow('Island Beach', '$399')">Book Now</button>
+    </div>
+
+    <div class="offer-card">
+      <h2>Island Beach</h2>
+      <p>6 Days Tour</p>
+      <div class="price">$399</div>
+      <button onclick="bookNow('Forest Adventure', '$349')">Book Now</button>
+
+    </div>
+
+  </div>
+</section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <h1 class="contact-heading">Contact Us</h1>
+      <form class="contact-form center" onsubmit="handleSubmit(event)">
+        <div class="input-group">
+          <label>Full Name *</label>
+          <input type="text" class="contact-input" placeholder="Enter Your Name" required />
+        </div>
+        <div class="input-groups">
+          <div class="input-group">
+            <label>Email *</label>
+            <input type="email" class="contact-input" placeholder="Enter Your Email" required />
+          </div>
+          <div class="input-group">
+            <label>Phone</label>
+            <input type="text" class="contact-input" placeholder="Enter Phone Number" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Message</label>
+          <textarea class="form-textarea" placeholder="Your Message Here..."></textarea>
+        </div>
+        <input type="submit" value="Submit" class="form-btn" />
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-list">
+        <a href="#" class="footer-link">Home</a>
+        <a href="#tours" class="footer-link">Tours</a>
+        <a href="#" class="footer-link">About Us</a>
+        <a href="#" class="footer-link">Offer</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </div>
+      <p class="footer-paragraph">Copyright &copy; The Road &mdash; All Rights Reserved</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const container = document.querySelector(".container");
+
+    // Navbar open/close
+    document.querySelector(".open-navbar-icon").addEventListener("click", () => {
+      container.classList.add("change");
+    });
+
+    document.querySelector(".close-navbar-icon").addEventListener("click", () => {
+      container.classList.remove("change");
+    });
+
+    // Close navbar when a link is clicked
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", () => {
+        container.classList.remove("change");
+      });
+    });
+
+    // Color each nav link
+    const colors = ["#6495ed", "#7fffd4", "#ffa07a", "#f08080", "#afeeee"];
+    let i = 0;
+    document.querySelectorAll(".nav-link").forEach(item => {
+      item.style.cssText = `background-color: ${colors[i++]}`;
+    });
+
+    // Card flip (price >> and << back buttons)
+    document.querySelectorAll(".navigation-button").forEach(item => {
+      item.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const card = item.closest(".card");
+        card.classList.toggle("change");
+      });
+    });
+
+    // Form submit and localStorage
+    function bookNow(packageName, price) {
+  const message = `Hello, I want to book the "${packageName}" package.\nPrice: ${price}\nPlease provide more details.`;
+
+  const encodedMessage = encodeURIComponent(message);
+
+  const phoneNumber = "918999181372";
+
+  const url = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+  window.open(url, "_blank");
+}
+ 
+// Scroll to contact section
+function goToContact() {
+  window.location.href = "#contact";
+}
+
+    // Form submit
+  function handleSubmit(e) {
+  e.preventDefault();
+
+  const form = e.target;
+
+  const name = form.querySelector('input[type="text"]').value;
+  const email = form.querySelector('input[type="email"]').value;
+  const phone = form.querySelectorAll('input[type="text"]')[1].value;
+  const message = form.querySelector('textarea').value;
+
+  const contactData = {
+    id: Date.now(),
+    name,
+    email,
+    phone,
+    message
+  };
+
+  // Get existing data
+  const existingData = JSON.parse(localStorage.getItem("contacts")) || [];
+
+  // Add new entry
+  existingData.push(contactData);
+
+  // Save back to localStorage
+  localStorage.setItem("contacts", JSON.stringify(existingData));
+
+  // UI feedback
+  const btn = document.querySelector(".form-btn");
+  btn.value = "Saved ✓";
+  btn.style.background = "#27ae60";
+
+  setTimeout(() => {
+    btn.value = "Submit";
+    btn.style.background = "";
+    form.reset();
+  }, 2000);
+}
+
+    // Show balloon SVG if image fails (already handled via onerror)
+    // Balloon float animation fallback
+    const balloonSvg = document.getElementById('balloon-svg');
+    if (balloonSvg) {
+      balloonSvg.style.animation = 'float2 4s ease-in-out infinite';
+    }
+  </script>
+</body>
+</html>
