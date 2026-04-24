@@ -1,449 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <title>Practical 4 - JavaScript Calculator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spice Garden Restaurant</title>
+
+  <!-- INTERNAL CSS -->
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
       font-family: Arial, sans-serif;
+      background-color: #fff8f0;
+      color: #333;
     }
 
-    h2 {
-      color: #e0e0e0;
-      margin-bottom: 18px;
-      font-size: 20px;
+    /* Navigation */
+    nav {
+      background-color: #b5451b;
+      padding: 12px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
       letter-spacing: 1px;
     }
-
-    .calc-wrapper {
-      background: #1e1e2e;
-      border-radius: 20px;
-      padding: 24px 20px 20px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-      width: 320px;
-    }
-
-    /* Display */
-    .display {
-      background: #111827;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      text-align: right;
-      border: 1px solid #2e2e4e;
-    }
-    .display .expression {
-      font-size: 13px;
-      color: #6b7280;
-      min-height: 18px;
-      word-break: break-all;
-    }
-    .display .result {
-      font-size: 36px;
-      color: #f0f0f0;
-      font-weight: bold;
-      word-break: break-all;
-      min-height: 44px;
-    }
-
-    /* Button grid */
-    .btn-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    button {
-      padding: 18px 0;
-      border: none;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.08s, opacity 0.1s;
-    }
-    button:active { transform: scale(0.93); opacity: 0.85; }
-
-    /* Number buttons */
-    .btn-num {
-      background: #2d2d44;
-      color: #e0e0e0;
-    }
-    .btn-num:hover { background: #3a3a5c; }
-
-    /* Operator buttons */
-    .btn-op {
-      background: #e67e22;
-      color: #fff;
-    }
-    .btn-op:hover { background: #f39c12; }
-
-    /* Equals */
-    .btn-eq {
-      background: #27ae60;
-      color: #fff;
-      grid-column: span 2;
-    }
-    .btn-eq:hover { background: #2ecc71; }
-
-    /* Clear / special */
-    .btn-clr {
-      background: #c0392b;
-      color: #fff;
-    }
-    .btn-clr:hover { background: #e74c3c; }
-
-    .btn-special {
-      background: #2980b9;
-      color: #fff;
-    }
-    .btn-special:hover { background: #3498db; }
-
-    /* Zero spans 2 cols */
-    .btn-zero { grid-column: span 2; }
-
-    /* History box */
-    .history-box {
-      margin-top: 16px;
-      background: #111827;
-      border-radius: 10px;
-      padding: 10px 14px;
-      border: 1px solid #2e2e4e;
-      max-height: 110px;
-      overflow-y: auto;
-    }
-    .history-box h4 {
-      font-size: 12px;
-      color: #6b7280;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .history-box ul {
+    nav ul {
       list-style: none;
-      padding: 0;
+      display: flex;
+      gap: 20px;
     }
-    .history-box ul li {
-      font-size: 13px;
-      color: #9ca3af;
-      padding: 2px 0;
-      border-bottom: 1px solid #1e2533;
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
     }
-    .history-box ul li:last-child { border-bottom: none; color: #e0e0e0; }
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
 
-    /* Footer note */
-    .note {
-      margin-top: 14px;
-      font-size: 12px;
-      color: #6b7280;
+    /* Hero / Banner */
+    .hero {
+      background-color: #f5c07a;
       text-align: center;
+      padding: 60px 20px;
     }
+    .hero h1 {
+      font-size: 42px;
+      color: #b5451b;
+    }
+    .hero p {
+      font-size: 18px;
+      margin: 10px 0 20px;
+      color: #555;
+    }
+    .hero a.btn {
+      background-color: #b5451b;
+      color: #fff;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    .hero a.btn:hover { background-color: #8c3213; }
+
+    /* Section headings */
+    section { padding: 40px 60px; }
+    section h2 {
+      font-size: 28px;
+      color: #b5451b;
+      border-bottom: 2px solid #f5c07a;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* About */
+    .about p { font-size: 16px; line-height: 1.8; }
+
+    /* Menu - using HTML table */
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .menu-table th {
+      background-color: #b5451b;
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    .menu-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #ddd;
+    }
+    .menu-table tr:nth-child(even) { background-color: #fdebd0; }
+    .menu-table tr:hover { background-color: #f5c07a; }
+
+    /* Gallery - using images with HTML */
+    .gallery {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .gallery img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border: 3px solid #b5451b;
+      border-radius: 6px;
+    }
+
+    /* Lists */
+    .offers ul {
+      list-style: disc;
+      padding-left: 25px;
+      line-height: 2;
+      font-size: 15px;
+    }
+
+    /* Contact Form */
+    .contact-form label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      max-width: 500px;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .contact-form button {
+      margin-top: 16px;
+      background-color: #b5451b;
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .contact-form button:hover { background-color: #8c3213; }
+
+    /* Footer */
+    footer {
+      background-color: #b5451b;
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    /* Inline CSS example is used directly in the HTML below */
   </style>
+
+  <!-- EXTERNAL CSS link (would point to styles.css if used separately) -->
+  <!-- <link rel="stylesheet" href="styles.css"> -->
 </head>
 <body>
 
-<h2>Practical No. 4 &mdash; JavaScript Calculator</h2>
-
-<div class="calc-wrapper">
-
-  <!-- Display -->
-  <div class="display">
-    <div class="expression" id="expression">&nbsp;</div>
-    <div class="result" id="result">0</div>
-  </div>
-
-  <!-- Buttons -->
-  <div class="btn-grid">
-
-    <!-- Row 1 -->
-    <button class="btn-clr"     onclick="clearAll()">AC</button>
-    <button class="btn-special" onclick="deleteLast()">&#8592;</button>
-    <button class="btn-special" onclick="squareNum()">x&sup2;</button>
-    <button class="btn-op"      onclick="appendOp('/')">&#247;</button>
-
-    <!-- Row 2 -->
-    <button class="btn-num" onclick="appendNum('7')">7</button>
-    <button class="btn-num" onclick="appendNum('8')">8</button>
-    <button class="btn-num" onclick="appendNum('9')">9</button>
-    <button class="btn-op"  onclick="appendOp('*')">&#215;</button>
-
-    <!-- Row 3 -->
-    <button class="btn-num" onclick="appendNum('4')">4</button>
-    <button class="btn-num" onclick="appendNum('5')">5</button>
-    <button class="btn-num" onclick="appendNum('6')">6</button>
-    <button class="btn-op"  onclick="appendOp('-')">&#8722;</button>
-
-    <!-- Row 4 -->
-    <button class="btn-num" onclick="appendNum('1')">1</button>
-    <button class="btn-num" onclick="appendNum('2')">2</button>
-    <button class="btn-num" onclick="appendNum('3')">3</button>
-    <button class="btn-op"  onclick="appendOp('+')">+</button>
-
-    <!-- Row 5 -->
-    <button class="btn-num btn-zero" onclick="appendNum('0')">0</button>
-    <button class="btn-num"          onclick="appendDot()">.</button>
-    <button class="btn-eq"           onclick="calculate()">=</button>
-
-  </div>
-
-  <!-- Calculation History -->
-  <div class="history-box">
-    <h4>History</h4>
-    <ul id="historyList">
-      <li style="color:#4b5563;">No calculations yet</li>
+  <!-- NAVIGATION with links -->
+  <nav>
+    <div class="logo">&#127859; Spice Garden</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+  </nav>
+
+  <!-- HERO SECTION - uses INLINE CSS for heading color override -->
+  <div class="hero">
+    <h1 style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+      Welcome to Spice Garden
+    </h1>
+    <p>Authentic Indian Cuisine | Est. 2005 | Lonavala, Maharashtra</p>
+    <a href="#menu" class="btn">Explore Our Menu</a>
   </div>
 
-</div>
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>
+      Spice Garden is a family-run Indian restaurant nestled in the scenic hills of Lonavala.
+      We serve authentic, home-style Indian dishes prepared fresh every day using traditional
+      recipes and locally sourced ingredients. Our chefs bring decades of experience
+      to every plate we serve.
+    </p>
+    <br/>
+    <!-- Inline CSS example -->
+    <p style="color: #b5451b; font-weight: bold; font-size: 15px;">
+      Open Daily: 11:00 AM &ndash; 10:30 PM &nbsp;|&nbsp; Ph: +91-98765-43210
+    </p>
+  </section>
 
-<p class="note">
-  Uses prompt() for custom input &nbsp;|&nbsp;
-  alert() for invalid input errors
-</p>
+  <!-- MENU SECTION using TABLE -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <table class="menu-table">
+      <thead>
+        <tr>
+          <th>Sr.</th>
+          <th>Dish Name</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Price (INR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Butter Chicken</td>
+          <td>Main Course</td>
+          <td>Tender chicken in rich tomato-butter gravy</td>
+          <td>&#8377; 280</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Paneer Tikka Masala</td>
+          <td>Main Course</td>
+          <td>Grilled cottage cheese in spiced masala sauce</td>
+          <td>&#8377; 240</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Dal Makhani</td>
+          <td>Main Course</td>
+          <td>Slow-cooked black lentils with cream and butter</td>
+          <td>&#8377; 180</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Veg Biryani</td>
+          <td>Rice</td>
+          <td>Fragrant basmati rice with seasonal vegetables</td>
+          <td>&#8377; 200</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Garlic Naan</td>
+          <td>Bread</td>
+          <td>Soft leavened bread with garlic and butter</td>
+          <td>&#8377; 50</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Masala Chai</td>
+          <td>Beverage</td>
+          <td>Spiced Indian tea with milk</td>
+          <td>&#8377; 30</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Gulab Jamun</td>
+          <td>Dessert</td>
+          <td>Soft milk-solid dumplings soaked in rose syrup</td>
+          <td>&#8377; 80</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-<script>
-  /* ── State ───────────────────────────────────── */
-  var expression   = '';   // full expression string
-  var justEvaluated = false;
+  <!-- GALLERY SECTION using IMAGES -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <!-- Using placeholder images; replace src with actual food images -->
+      <img src="/images/butterchicken.jpg"
+           alt="Butter Chicken" />
+      <img src="/images/paneertikka.webp"
+           alt="Paneer Tikka" />
+     
+      
+      <img src="/images/gulabJamun.jpg"
+           alt="Gulab Jamun" />
+    </div>
+  </section>
 
-  /* ── DOM refs ────────────────────────────────── */
-  var exprEl    = document.getElementById('expression');
-  var resultEl  = document.getElementById('result');
-  var histList  = document.getElementById('historyList');
-  var histItems = [];
+  <!-- OFFERS SECTION using LISTS -->
+  <section id="offers" class="offers">
+    <h2>Special Offers</h2>
+    <p style="font-size:15px; margin-bottom:10px;">Grab our exciting deals and discounts:</p>
 
-  /* ── Validation helpers ──────────────────────── */
-  function isValidExpression(expr) {
-    // Allow only digits, operators, dot, parentheses
-    var valid = /^[0-9+\-*/.() ]+$/;
-    return valid.test(expr);
-  }
+    <!-- Unordered List -->
+    <h3 style="margin-bottom:6px; color:#555;">Current Promotions:</h3>
+    <ul>
+      <li>10% off on all orders above &#8377; 500</li>
+      <li>Free dessert on every table booking of 4+ guests</li>
+      <li>Happy Hours: 3 PM &ndash; 6 PM &mdash; Beverages at half price</li>
+      <li>Sunday Special Thali for just &#8377; 199</li>
+    </ul>
 
-  function hasConsecutiveOperators(expr) {
-    return /[+\-*/]{2,}/.test(expr);
-  }
+    <br/>
 
-  function startsWithOperator(expr) {
-    return /^[+*\/]/.test(expr.trim());
-  }
+    <!-- Ordered List -->
+    <h3 style="margin-bottom:6px; color:#555;">Steps to Book a Table:</h3>
+    <ol style="padding-left:25px; line-height:2; font-size:15px;">
+      <li>Visit our website or call us at +91-98765-43210</li>
+      <li>Select your preferred date and time</li>
+      <li>Provide number of guests and any special requests</li>
+      <li>Confirm your booking &mdash; we'll send an SMS confirmation</li>
+    </ol>
+  </section>
 
-  /* ── Display update ──────────────────────────── */
-  function updateDisplay(res) {
-    exprEl.textContent  = expression || '\u00a0';
-    resultEl.textContent = res !== undefined ? res : expression || '0';
-  }
+  <!-- CONTACT FORM SECTION -->
+  <section id="contact">
+    <h2>Contact / Reservation Form</h2>
+    <form class="contact-form" onsubmit="submitForm(event)">
 
-  /* ── Append number ───────────────────────────── */
-  function appendNum(n) {
-    if (justEvaluated) {
-      expression = '';
-      justEvaluated = false;
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="+91-XXXXX-XXXXX" required />
+
+      <label for="guests">Number of Guests:</label>
+      <select id="guests" name="guests">
+        <option value="1">1 Person</option>
+        <option value="2">2 Persons</option>
+        <option value="4" selected>4 Persons</option>
+        <option value="6">6 Persons</option>
+        <option value="10">10+ Persons</option>
+      </select>
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date" name="date" required />
+
+      <label for="message">Special Requests / Message:</label>
+      <textarea id="message" name="message" rows="4"
+        placeholder="Any dietary restrictions or special requests..."></textarea>
+
+      <button type="submit">Submit Reservation</button>
+
+    </form>
+  </section>
+
+  <!-- FOOTER with link for images -->
+  <footer>
+    <p>
+      &copy; 2024 Spice Garden Restaurant, Lonavala &nbsp;|&nbsp;
+      <a href="#about" style="color:#ffd;text-decoration:none;">About</a> |
+      <a href="#menu"  style="color:#ffd;text-decoration:none;">Menu</a> |
+      <a href="#contact" style="color:#ffd;text-decoration:none;">Contact</a>
+    </p>
+  </footer>
+
+  <!-- JAVASCRIPT for form alert (bonus) -->
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value;
+      alert('Thank you, ' + name + '! Your reservation request has been received.\nWe will confirm shortly.');
+      e.target.reset();
     }
-    // Prevent more than 15 digits total
-    var digits = expression.replace(/[^0-9]/g, '');
-    if (digits.length >= 15) {
-      alert('Maximum digit limit (15) reached!');
-      return;
-    }
-    expression += n;
-    updateDisplay();
-  }
-
-  /* ── Append operator ─────────────────────────── */
-  function appendOp(op) {
-    if (justEvaluated) { justEvaluated = false; }
-
-    if (expression === '' && op !== '-') {
-      alert('Error: Cannot start an expression with "' + op + '".\nPlease enter a number first.');
-      return;
-    }
-    // Replace last operator if user pressed two operators in a row
-    if (/[+\-*/]$/.test(expression)) {
-      expression = expression.slice(0, -1);
-    }
-    expression += op;
-    updateDisplay();
-  }
-
-  /* ── Decimal point ───────────────────────────── */
-  function appendDot() {
-    if (justEvaluated) { expression = '0'; justEvaluated = false; }
-    if (expression === '') expression = '0';
-
-    // Find last number segment
-    var parts = expression.split(/[+\-*/]/);
-    var lastPart = parts[parts.length - 1];
-    if (lastPart.indexOf('.') !== -1) {
-      alert('Error: Number already contains a decimal point!');
-      return;
-    }
-    expression += '.';
-    updateDisplay();
-  }
-
-  /* ── Evaluate ────────────────────────────────── */
-  function calculate() {
-    if (expression === '') {
-      alert('Error: Nothing to calculate!\nPlease enter an expression.');
-      return;
-    }
-
-    // Validate: only allowed characters
-    if (!isValidExpression(expression)) {
-      alert('Invalid input detected!\nOnly numbers and operators ( + - * / ) are allowed.');
-      expression = '';
-      updateDisplay('0');
-      return;
-    }
-
-    // Validate: must not start with * or /
-    if (startsWithOperator(expression)) {
-      alert('Error: Expression cannot start with "' + expression[0] + '"!');
-      return;
-    }
-
-    // Validate: must not end with an operator
-    if (/[+\-*/.]$/.test(expression)) {
-      alert('Error: Expression cannot end with an operator!\nPlease complete the expression.');
-      return;
-    }
-
-    // Division by zero check
-    if (/\/\s*0($|[^.0-9])/.test(expression)) {
-      alert('Math Error: Division by Zero is not allowed!');
-      expression = '';
-      updateDisplay('Error');
-      return;
-    }
-
-    try {
-      var result = eval(expression);   // evaluate the expression
-
-      if (!isFinite(result)) {
-        alert('Math Error: Result is Infinity or undefined!');
-        expression = '';
-        updateDisplay('Error');
-        return;
-      }
-
-      // Round to 10 decimal places to avoid float issues
-      result = Math.round(result * 1e10) / 1e10;
-
-      // Add to history
-      addHistory(expression + ' = ' + result);
-
-      exprEl.textContent  = expression + ' =';
-      resultEl.textContent = result;
-      expression    = String(result);
-      justEvaluated = true;
-
-    } catch (e) {
-      alert('Invalid Expression!\nCannot evaluate: ' + expression);
-      expression = '';
-      updateDisplay('Error');
-    }
-  }
-
-  /* ── Square ──────────────────────────────────── */
-  function squareNum() {
-    if (expression === '') {
-      // Use prompt() to get a number from user
-      var input = prompt('Enter a number to square:');
-
-      if (input === null) return;   // user cancelled
-
-      // Validate prompt input
-      if (input.trim() === '') {
-        alert('Error: No input provided!\nPlease enter a valid number.');
-        return;
-      }
-      if (isNaN(input)) {
-        alert('Invalid Input: "' + input + '" is not a number!\nPlease enter numeric values only.');
-        return;
-      }
-
-      var num = parseFloat(input);
-      var sq  = Math.round(num * num * 1e10) / 1e10;
-
-      exprEl.textContent   = '(' + num + ')² =';
-      resultEl.textContent = sq;
-      addHistory('(' + num + ')² = ' + sq);
-      expression    = String(sq);
-      justEvaluated = true;
-
-    } else {
-      // Square the current expression result
-      if (/[+\-*/]$/.test(expression)) {
-        alert('Error: Cannot square an incomplete expression.\nComplete the number first.');
-        return;
-      }
-      try {
-        var cur = eval(expression);
-        var sq  = Math.round(cur * cur * 1e10) / 1e10;
-        exprEl.textContent   = '(' + expression + ')² =';
-        resultEl.textContent = sq;
-        addHistory('(' + expression + ')² = ' + sq);
-        expression    = String(sq);
-        justEvaluated = true;
-      } catch(e) {
-        alert('Cannot square this expression.');
-      }
-    }
-  }
-
-  /* ── Clear All ───────────────────────────────── */
-  function clearAll() {
-    expression    = '';
-    justEvaluated = false;
-    exprEl.textContent   = '\u00a0';
-    resultEl.textContent = '0';
-  }
-
-  /* ── Delete last ─────────────────────────────── */
-  function deleteLast() {
-    if (justEvaluated) {
-      clearAll();
-      return;
-    }
-    expression = expression.slice(0, -1);
-    updateDisplay(expression || '0');
-  }
-
-  /* ── History ─────────────────────────────────── */
-  function addHistory(entry) {
-    histItems.unshift(entry);
-    if (histItems.length > 8) histItems.pop();
-
-    histList.innerHTML = '';
-    histItems.forEach(function(item, i) {
-      var li = document.createElement('li');
-      li.textContent = item;
-      if (i === 0) li.style.color = '#e0e0e0';
-      histList.appendChild(li);
-    });
-  }
-
-  /* ── Keyboard support ────────────────────────── */
-  document.addEventListener('keydown', function(e) {
-    if (e.key >= '0' && e.key <= '9') appendNum(e.key);
-    else if (e.key === '+') appendOp('+');
-    else if (e.key === '-') appendOp('-');
-    else if (e.key === '*') appendOp('*');
-    else if (e.key === '/') { e.preventDefault(); appendOp('/'); }
-    else if (e.key === '.') appendDot();
-    else if (e.key === 'Enter' || e.key === '=') calculate();
-    else if (e.key === 'Backspace') deleteLast();
-    else if (e.key === 'Escape') clearAll();
-  });
-</script>
+  </script>
 
 </body>
 </html>
